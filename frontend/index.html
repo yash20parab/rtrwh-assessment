@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#dff1ff">
+<title>RainWise - rooftop rainwater assessment</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="blob a"></div><div class="blob b"></div><div class="blob c"></div>
+<div class="wrap">
+  <header class="hero">
+    <span class="tag">💧 Rooftop rainwater harvesting &amp; recharge</span>
+    <h1>See what your roof can <em>give back</em> to the ground.</h1>
+    <p>Answer a few simple questions about your site. You get the amount of water you can collect, the best structure to build, its size, and a 3D picture of how it works.</p>
+  </header>
+
+  <div class="layout">
+    <form id="form" autocomplete="off" novalidate>
+      <section class="card">
+        <h2><span class="n">1</span> Where is the building?</h2>
+        <div id="mapwrap">
+          <div id="map" aria-label="Map"></div>
+          <p id="mapnote" class="hint" hidden>The map could not load. Type latitude and longitude, or use GPS.</p>
+        </div>
+        <div class="row">
+          <button type="button" id="gps" class="btn">📍 Use my GPS</button>
+          <button type="button" id="draw" class="btn">✏️ Draw roof on map</button>
+          <button type="button" id="clearpoly" class="btn" hidden>Clear outline</button>
+        </div>
+        <p id="geostatus" class="status" role="status" aria-live="polite" hidden></p>
+        <p id="drawhint" class="hint" hidden>Tap each corner of the roof on the map (switch to Satellite, top right). The area fills in as you go. Tap the button again to finish.</p>
+        <div class="grid2">
+          <label>Latitude<input id="lat" inputmode="decimal" placeholder="19.0760"></label>
+          <label>Longitude<input id="lon" inputmode="decimal" placeholder="72.8777"></label>
+        </div>
+        <div id="rainbox" class="infobox" hidden></div>
+        <label>Annual rainfall override (mm), optional
+          <input id="rain_override" inputmode="decimal" placeholder="leave empty to use the lookup">
+        </label>
+        <label>Site name (optional)<input id="site_name" maxlength="120" placeholder="e.g. Plot 14, Sector 9"></label>
+      </section>
+
+      <section class="card">
+        <h2><span class="n">2</span> Your roof</h2>
+        <div class="grid2">
+          <label>Roof area (m²)<input id="roof_area" inputmode="decimal" placeholder="100" required></label>
+          <label>Roof type<select id="roof_type"></select></label>
+        </div>
+        <p id="areahint" class="hint" hidden></p>
+      </section>
+
+      <section class="card">
+        <h2><span class="n">3</span> Ground &amp; space</h2>
+        <div class="grid2">
+          <label>Open space (m²)<input id="open_space" inputmode="decimal" placeholder="30"></label>
+          <label>Existing well
+            <select id="existing_well">
+              <option value="none">None</option>
+              <option value="dugwell">Open well (dugwell)</option>
+              <option value="tubewell">Borewell / tubewell</option>
+            </select>
+          </label>
+        </div>
+        <label>Ground type
+          <select id="soil">
+            <option value="permeable">Soil or rock that water soaks into</option>
+            <option value="impervious_top">Hard clay on top, sandy layer below</option>
+            <option value="hard_rock">Solid hard rock</option>
+          </select>
+        </label>
+        <label id="permwrap" hidden>Depth to the sandy / permeable layer (m)<input id="depth_perm" inputmode="decimal" placeholder="12"></label>
+        <label>Depth to groundwater (m), if known<input id="water_level" inputmode="decimal" placeholder="8"></label>
+      </section>
+
+      <section class="card">
+        <h2><span class="n">4</span> Water use &amp; goal</h2>
+        <div class="grid2">
+          <label>People in the household<input id="persons" inputmode="numeric" placeholder="5"></label>
+          <label>Litres per person per day<input id="lpcd" inputmode="decimal" value="120"></label>
+        </div>
+        <label>What do you want?
+          <select id="purpose">
+            <option value="auto">Let the app decide</option>
+            <option value="recharge">Refill groundwater</option>
+            <option value="storage">Store water to use</option>
+            <option value="both">Store it, and refill groundwater with the overflow</option>
+          </select>
+        </label>
+        <label>Developed area of the plot (m²), optional
+          <input id="plot_area" inputmode="decimal" placeholder="used to check the Mumbai 500 m² rule">
+        </label>
+      </section>
+
+      <div id="error" class="error" role="alert" hidden></div>
+      <button type="submit" class="btn primary" id="go">Assess this site</button>
+    </form>
+
+    <div>
+      <section id="results" hidden></section>
+      <section id="placeholder" class="card empty">
+        <div class="drop">💧</div>
+        <h2 style="justify-content:center;margin-top:6px">Your result will appear here</h2>
+        <p class="hint">Fill in the form and press <b>Assess this site</b>. You will see a 3D cutaway of the recommended structure that you can rotate with your finger or mouse.</p>
+      </section>
+      <section class="card" id="history-card">
+        <h2>Recent assessments</h2>
+        <div id="history" class="hint">Nothing yet.</div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Planning estimate based on NWM 2020 guidance and stated assumptions, not a construction design.
+  Harvested water is for non-potable use unless treated. The 3D picture is an illustration, not to scale.
+</footer>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="scene3d.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

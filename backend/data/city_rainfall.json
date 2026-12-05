@@ -1,0 +1,30 @@
+{
+  "_about": "OFFLINE FALLBACK ONLY. Approximate long-period annual rainfall for major Indian cities and a rough monthly pattern per climate profile. Values are indicative and must be replaced with IMD station data before any real design. The app prefers the online daily-rainfall source (Open-Meteo) when it is reachable.",
+  "profiles": {
+    "west_coast":    [0.002, 0.001, 0.001, 0.003, 0.010, 0.220, 0.380, 0.240, 0.120, 0.020, 0.002, 0.001],
+    "deccan_monsoon":[0.005, 0.005, 0.007, 0.015, 0.030, 0.170, 0.220, 0.220, 0.220, 0.090, 0.012, 0.006],
+    "north_plains":  [0.030, 0.030, 0.020, 0.010, 0.020, 0.080, 0.320, 0.290, 0.150, 0.030, 0.005, 0.015],
+    "south_east":    [0.030, 0.010, 0.010, 0.010, 0.020, 0.040, 0.070, 0.090, 0.100, 0.260, 0.280, 0.120],
+    "east":          [0.010, 0.020, 0.020, 0.040, 0.070, 0.170, 0.220, 0.220, 0.170, 0.080, 0.010, 0.010],
+    "uniform":       [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  },
+  "cities": [
+    {"name": "Mumbai",       "lat": 19.08, "lon": 72.88, "annual_mm": 2200, "rain_days": 75,  "profile": "west_coast"},
+    {"name": "Pune",         "lat": 18.52, "lon": 73.86, "annual_mm": 720,  "rain_days": 55,  "profile": "deccan_monsoon"},
+    {"name": "Nagpur",       "lat": 21.15, "lon": 79.09, "annual_mm": 1100, "rain_days": 55,  "profile": "deccan_monsoon"},
+    {"name": "Delhi",        "lat": 28.61, "lon": 77.21, "annual_mm": 700,  "rain_days": 40,  "profile": "north_plains"},
+    {"name": "Jaipur",       "lat": 26.91, "lon": 75.79, "annual_mm": 550,  "rain_days": 35,  "profile": "north_plains"},
+    {"name": "Ahmedabad",    "lat": 23.02, "lon": 72.57, "annual_mm": 780,  "rain_days": 35,  "profile": "deccan_monsoon"},
+    {"name": "Bengaluru",    "lat": 12.97, "lon": 77.59, "annual_mm": 970,  "rain_days": 65,  "profile": "deccan_monsoon"},
+    {"name": "Chennai",      "lat": 13.08, "lon": 80.27, "annual_mm": 1400, "rain_days": 55,  "profile": "south_east"},
+    {"name": "Hyderabad",    "lat": 17.38, "lon": 78.48, "annual_mm": 800,  "rain_days": 50,  "profile": "deccan_monsoon"},
+    {"name": "Kolkata",      "lat": 22.57, "lon": 88.36, "annual_mm": 1800, "rain_days": 95,  "profile": "east"},
+    {"name": "Bhubaneswar",  "lat": 20.30, "lon": 85.82, "annual_mm": 1500, "rain_days": 80,  "profile": "east"},
+    {"name": "Lucknow",      "lat": 26.85, "lon": 80.95, "annual_mm": 1000, "rain_days": 55,  "profile": "north_plains"},
+    {"name": "Bhopal",       "lat": 23.26, "lon": 77.41, "annual_mm": 1150, "rain_days": 55,  "profile": "deccan_monsoon"},
+    {"name": "Kochi",        "lat": 9.93,  "lon": 76.27, "annual_mm": 3000, "rain_days": 120, "profile": "west_coast"},
+    {"name": "Panaji (Goa)", "lat": 15.50, "lon": 73.83, "annual_mm": 2900, "rain_days": 100, "profile": "west_coast"},
+    {"name": "Guwahati",     "lat": 26.14, "lon": 91.74, "annual_mm": 1700, "rain_days": 100, "profile": "east"},
+    {"name": "Chandigarh",   "lat": 30.73, "lon": 76.78, "annual_mm": 1050, "rain_days": 50,  "profile": "north_plains"}
+  ]
+}

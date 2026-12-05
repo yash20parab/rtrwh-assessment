@@ -1,0 +1,99 @@
+{
+  "version": "0.1.0",
+  "about": "Editable design rules for the RTRWH / AR assessment engine. Values marked source=slides come from the Internal Presentation 1 deck (NWM orientation material, 2020). Values marked source=assumption are working defaults to be confirmed with the project guide against the CGWB manuals.",
+
+  "runoff_coefficients": {
+    "roof_types": {
+      "rcc":            {"label": "RCC / concrete slab",     "value": 0.80, "source": "assumption inside the 0.75-0.95 rooftop range; 0.80 reproduces the slide's worked example"},
+      "tiled":          {"label": "Tiled roof",              "value": 0.75, "source": "assumption (lower end of rooftop range)"},
+      "metal_sheet":    {"label": "Metal / GI sheet",        "value": 0.90, "source": "assumption (upper end of rooftop range)"},
+      "asbestos_sheet": {"label": "Asbestos / cement sheet", "value": 0.85, "source": "assumption (mid-upper rooftop range)"}
+    },
+    "catchment_ranges": {
+      "rooftop":     [0.75, 0.95],
+      "paved_area":  [0.50, 0.85],
+      "bare_ground": [0.10, 0.20],
+      "green_area":  [0.05, 0.10]
+    },
+    "override_range": [0.05, 0.95],
+    "source": "slides: runoff coefficients by catchment, NWM 2020"
+  },
+
+  "design": {
+    "retention_minutes": 15,
+    "design_intensity_mm_hr": [
+      {"max_annual_mm": 800,   "value": 40},
+      {"max_annual_mm": 1500,  "value": 60},
+      {"max_annual_mm": 99999, "value": 75}
+    ],
+    "void_ratio": 0.30,
+    "first_flush_mm": 2.0,
+    "default_rain_events_per_year": 60,
+    "filter_rate_m_per_hr": 5.0,
+    "settling_tank_depth_m": 1.0,
+    "min_water_level_m": 3.0,
+    "pit_clearance_above_water_m": 1.0,
+    "tank": {
+      "depth_m": 2.0,
+      "reliability_target": 0.95,
+      "practical_days_cap": 5,
+      "safety_factor": 1.10,
+      "round_to_m3": 0.5
+    },
+    "source": "assumption: design storm = peak intensity held for the retention time; to be confirmed against the CGWB Manual on Artificial Recharge of Ground Water. The slides note design should use maximum daily rainfall intensity - the app reports the peak-day figure when the data source provides it."
+  },
+
+  "structures": {
+    "pit": {
+      "label": "Recharge pit",
+      "width_m": [1, 2], "depth_m": [2, 3], "length_m": [2, 3],
+      "default": {"width_m": 1.5, "depth_m": 2.5},
+      "max_units": 2,
+      "preferred_roof_m2": [0, 150],
+      "source": "slides: roof about 100 m2; shallow permeable rock; 1-2 m wide, 2-3 m deep, 2-3 m long"
+    },
+    "trench": {
+      "label": "Recharge trench",
+      "width_m": [0.5, 1], "depth_m": [1, 1.5], "length_m": [10, 20],
+      "default": {"width_m": 0.75, "depth_m": 1.25},
+      "preferred_roof_m2": [150, 500],
+      "source": "slides: roof 200-300 m2; shallow permeable rock; 0.5-1 m wide, 1-1.5 m deep, 10-20 m long"
+    },
+    "trench_with_well": {
+      "label": "Trench with recharge well",
+      "width_m": [1.5, 3], "depth_m": [1, 2], "length_m": [10, 30],
+      "default": {"width_m": 2.0, "depth_m": 1.5},
+      "max_depth_to_permeable_m": 20,
+      "preferred_roof_m2": [0, 1000000],
+      "source": "slides: impervious top layer; permeable strata within about 20 m; trench 1.5-3 m wide, 10-30 m long, shallow well at centre"
+    },
+    "dugwell": {
+      "label": "Existing dugwell recharge",
+      "source": "slides: shallow aquifer; roof water piped through settling tank and filter media"
+    },
+    "tubewell": {
+      "label": "Existing tubewell recharge",
+      "source": "slides: deeper aquifers; desilting tank and filter, then into the well"
+    }
+  },
+
+  "common_parts": [
+    "Roof mesh / leaf screen at the gutter inlet",
+    "Settling (desilting) chamber",
+    "Bypass or first-flush diverter for the first 2-3 showers",
+    "Filter media (sand / gravel / charcoal layers) before the recharge structure"
+  ],
+
+  "regulation": {
+    "mumbai": {
+      "label": "Greater Mumbai (BMC)",
+      "bbox_south_west_north_east": [18.89, 72.77, 19.27, 72.99],
+      "rules": [
+        {"min_area_m2": 500,  "text": "DP-2034 (8 May 2019): rainwater harvesting is mandatory for a developed area of 500 m2 and more."},
+        {"min_area_m2": 1000, "text": "Earlier BMC rule (2002): developments over 1,000 m2 were covered, tied to the occupation certificate."}
+      ],
+      "maintenance_text": "A fine of up to Rs 1,000 per year per 100 m2 built-up area applies if the system is not maintained.",
+      "status": "As summarised in the presentation from secondary sources; thresholds differ across sources - verify against the current regulations."
+    }
+  }
+}
