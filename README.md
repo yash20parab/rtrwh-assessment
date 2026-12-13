@@ -9,7 +9,7 @@
 ![JavaScript](https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JS-F7DF1E?logo=javascript&logoColor=black)
 ![Status](https://img.shields.io/badge/status-research%20prototype-orange)
 
-[**Deploy to Render**](https://render.com/deploy?repo=https://github.com/yash20parab/rtrwh-assessment) · [Quick start](#quick-start) · [How it works](#how-it-works) · [API](#api) · [Limitations](#assumptions-and-limitations)
+[**Deploy to Render**](https://rtrwh-assessment.onrender.com) · [Quick start](#quick-start) · [How it works](#how-it-works) · [API](#api) · [Limitations](#assumptions-and-limitations)
 
 <!-- Add your live link here once deployed, for example: [**Live demo**](https://your-service.onrender.com) -->
 
